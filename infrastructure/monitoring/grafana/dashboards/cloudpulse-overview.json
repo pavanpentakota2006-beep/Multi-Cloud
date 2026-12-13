@@ -1,0 +1,48 @@
+{
+  "id": null,
+  "uid": "cloudpulse-overview",
+  "title": "CloudPulse AI - Multi-Cloud Observability",
+  "tags": ["cloudpulse", "multi-cloud", "observability"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Monitored Cloud Resources",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "targets": [
+        { "expr": "cloudpulse_resources_total", "legendFormat": "Total" }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Active Critical & Warning Alerts",
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "targets": [
+        { "expr": "cloudpulse_alerts_active", "legendFormat": "Active Alerts" }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Multi-Cloud Average CPU Utilization (%)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 4 },
+      "targets": [
+        { "expr": "cloudpulse_provider_cpu_avg", "legendFormat": "{{provider}}" }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "HTTP API Latency (p95)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 4 },
+      "targets": [
+        { "expr": "histogram_quantile(0.95, sum(rate(http_server_requests_seconds_bucket[5m])) by (le))", "legendFormat": "p95 latency" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloudpulse-postgres
+  namespace: cloudpulse
+spec:
+  selector:
+    app: cloudpulse-postgres
+  ports:
+    - port: 5432
+      targetPort: 5432
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloudpulse-redis
+  namespace: cloudpulse
+spec:
+  selector:
+    app: cloudpulse-redis
+  ports:
+    - port: 6379
+      targetPort: 6379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloudpulse-backend
+  namespace: cloudpulse
+spec:
+  selector:
+    app: cloudpulse-backend
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloudpulse-frontend
+  namespace: cloudpulse
+spec:
+  selector:
+    app: cloudpulse-frontend
+  ports:
+    - port: 80
+      targetPort: 80

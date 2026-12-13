@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cloudpulse
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloudpulse-config
+  namespace: cloudpulse
+data:
+  SPRING_PROFILES_ACTIVE: "prod"
+  DB_HOST: "cloudpulse-postgres"
+  DB_PORT: "5432"
+  DB_NAME: "cloudpulse"
+  REDIS_HOST: "cloudpulse-redis"
+  REDIS_PORT: "6379"
+  REDIS_ENABLED: "true"
+  KAFKA_ENABLED: "false"
+  CLOUDPULSE_DEMO_MODE: "true"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cloudpulse-secrets
+  namespace: cloudpulse
+type: Opaque
+stringData:
+  DB_USER: "cloudpulse"
+  DB_PASSWORD: "REPLACE_WITH_VAULT_SECRET"
+  JWT_SECRET: "REPLACE_WITH_256_BIT_BASE64_KEY"
+  CREDENTIAL_ENCRYPTION_KEY: "REPLACE_WITH_256_BIT_BASE64_KEY"
+  GEMINI_API_KEY: ""

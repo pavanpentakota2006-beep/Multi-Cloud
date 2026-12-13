@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "CloudPulse AI — Multi-Cloud Platform API v1",
+    "description": "Complete REST collection for CloudPulse AI (Auth, Cloud Providers, Monitoring & SLA, Costs & Forecast, Alerts, Incidents, Security, Kubernetes, Logs, AI Copilot, Reports, Audit).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "1. Auth & RBAC",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.token) { pm.collectionVariables.set('token', json.data.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@cloudpulse.ai\",\n  \"password\": \"CloudPulse#2026\"\n}" }
+          }
+        },
+        {
+          "name": "Current User Profile",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" }
+        },
+        {
+          "name": "List Organization Users (ADMIN)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/users" }
+        }
+      ]
+    },
+    {
+      "name": "2. Cloud Providers & Resources",
+      "item": [
+        { "name": "List Cloud Accounts", "request": { "method": "GET", "url": "{{baseUrl}}/cloud/accounts" } },
+        { "name": "Provider Health Matrix", "request": { "method": "GET", "url": "{{baseUrl}}/cloud/providers/health" } },
+        { "name": "Discover Resource Inventory", "request": { "method": "GET", "url": "{{baseUrl}}/cloud/resources" } }
+      ]
+    },
+    {
+      "name": "3. Monitoring & SLA",
+      "item": [
+        { "name": "Dashboard Overview", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/overview?hours=24" } },
+        { "name": "Fetch Metrics & Time Series", "request": { "method": "GET", "url": "{{baseUrl}}/monitoring/metrics?hours=24" } },
+        { "name": "Infrastructure Health", "request": { "method": "GET", "url": "{{baseUrl}}/monitoring/health" } },
+        { "name": "SLA Compliance Report", "request": { "method": "GET", "url": "{{baseUrl}}/monitoring/sla" } }
+      ]
+    },
+    {
+      "name": "4. FinOps Costs & Forecast",
+      "item": [
+        { "name": "30-Day Spend Summary & Idle Savings", "request": { "method": "GET", "url": "{{baseUrl}}/costs/summary?days=30" } },
+        { "name": "AI Linear Spend Forecast", "request": { "method": "GET", "url": "{{baseUrl}}/costs/forecast?days=30" } }
+      ]
+    },
+    {
+      "name": "5. Alerts & Incidents",
+      "item": [
+        { "name": "List Deduplicated Alerts", "request": { "method": "GET", "url": "{{baseUrl}}/alerts" } },
+        { "name": "List Alert Rules", "request": { "method": "GET", "url": "{{baseUrl}}/alerts/rules" } },
+        { "name": "List Incidents", "request": { "method": "GET", "url": "{{baseUrl}}/incidents" } }
+      ]
+    },
+    {
+      "name": "6. Security, Kubernetes & Logs",
+      "item": [
+        { "name": "Security Findings & Score", "request": { "method": "GET", "url": "{{baseUrl}}/security/findings" } },
+        { "name": "Kubernetes Clusters (EKS/AKS/GKE)", "request": { "method": "GET", "url": "{{baseUrl}}/kubernetes/clusters" } },
+        { "name": "Search Infrastructure Logs", "request": { "method": "GET", "url": "{{baseUrl}}/logs" } },
+        { "name": "Audit Logs", "request": { "method": "GET", "url": "{{baseUrl}}/audit-logs" } }
+      ]
+    },
+    {
+      "name": "7. AI Copilot & Reports",
+      "item": [
+        { "name": "Statistical Anomalies", "request": { "method": "GET", "url": "{{baseUrl}}/ai/anomalies" } },
+        {
+          "name": "Ask AI Copilot",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/ai/chat",
+            "body": { "mode": "raw", "raw": "{\n  \"question\": \"Why is my AWS CPU utilization increasing?\"\n}" }
+          }
+        },
+        { "name": "Export PDF Report", "request": { "method": "GET", "url": "{{baseUrl}}/reports/export/pdf?type=EXECUTIVE_SUMMARY" } },
+        { "name": "Export CSV Report", "request": { "method": "GET", "url": "{{baseUrl}}/reports/export/csv?type=FINOPS_COST" } }
+      ]
+    }
+  ]
+}
